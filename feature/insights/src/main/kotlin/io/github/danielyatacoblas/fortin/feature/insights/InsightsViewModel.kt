@@ -12,6 +12,7 @@ import io.github.danielyatacoblas.fortin.core.model.Budget
 import io.github.danielyatacoblas.fortin.core.model.Money
 import io.github.danielyatacoblas.fortin.core.model.MonthStats
 import io.github.danielyatacoblas.fortin.core.model.MonthlySummary
+import io.github.danielyatacoblas.fortin.core.model.SystemCategories
 import io.github.danielyatacoblas.fortin.core.model.TimeSource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -64,7 +65,7 @@ data class InsightsUiState(
             if (biggestDay != null) {
                 out += "Tu día más caro fue el ${biggestDay.key.dayOfMonth}, con ${biggestDay.value.format()}."
             }
-            val subscriptions = s.byCategory[io.github.danielyatacoblas.fortin.core.model.SystemCategories.ENTERTAINMENT]
+            val subscriptions = s.byCategory[SystemCategories.ENTERTAINMENT]
             if (subscriptions != null) out += "En ocio y suscripciones llevas ${subscriptions.format()} este mes."
             return out
         }
