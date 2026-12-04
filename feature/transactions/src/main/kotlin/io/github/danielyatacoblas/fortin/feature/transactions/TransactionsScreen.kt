@@ -28,6 +28,7 @@ import io.github.danielyatacoblas.fortin.core.designsystem.component.EmptyState
 import io.github.danielyatacoblas.fortin.core.designsystem.component.FilterPillRow
 import io.github.danielyatacoblas.fortin.core.designsystem.component.MoneyText
 import io.github.danielyatacoblas.fortin.core.designsystem.component.ScreenTitle
+import io.github.danielyatacoblas.fortin.core.designsystem.component.TransactionSkeleton
 import io.github.danielyatacoblas.fortin.core.designsystem.component.TransactionTile
 import io.github.danielyatacoblas.fortin.core.designsystem.theme.FortinTheme
 import io.github.danielyatacoblas.fortin.core.model.CategorizedBy
@@ -82,7 +83,11 @@ fun TransactionsScreen(state: TransactionsUiState, onIntent: (TransactionsIntent
                 allowNone = true,
             )
         }
-        if (state.items.isEmpty()) item { EmptyState("Sin movimientos", "No hay gastos con estos filtros.") }
+        if (state.loading) {
+            items(SKELETON_ROWS) { TransactionSkeleton() }
+        } else if (state.items.isEmpty()) {
+            item { EmptyState("Sin movimientos", "No hay gastos con estos filtros.") }
+        }
         items(state.items, key = { it.id }) { tx ->
             val category = SystemCategories.byId(tx.categoryId)
             TransactionTile(
@@ -105,3 +110,5 @@ fun TransactionsScreen(state: TransactionsUiState, onIntent: (TransactionsIntent
         item { Spacer(Modifier.height(16.dp)) }
     }
 }
+
+private const val SKELETON_ROWS = 4

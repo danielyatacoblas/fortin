@@ -68,6 +68,7 @@ enum class AuditType {
     WIPE,
     ROTATE_RECOVERY_CODE,
     CHANGE_LOCK_TIMEOUT,
+    EXPORT_CSV,
 }
 
 data class AuditEvent(
