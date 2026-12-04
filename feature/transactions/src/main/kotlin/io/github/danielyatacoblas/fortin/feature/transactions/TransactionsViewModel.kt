@@ -28,6 +28,7 @@ data class TransactionsUiState(
     val originFilter: CategorizedBy? = null,
     val items: List<Transaction> = emptyList(),
     val total: Money = Money.zero(),
+    val loading: Boolean = true,
 )
 
 sealed interface TransactionsIntent {
@@ -56,7 +57,7 @@ class TransactionsViewModel @Inject constructor(
             (f.categoryFilter == null || tx.categoryId == f.categoryFilter) &&
                 (f.originFilter == null || tx.categorizedBy == f.originFilter)
         }
-        f.copy(items = visible, total = visible.map { it.amount }.sum())
+        f.copy(items = visible, total = visible.map { it.amount }.sum(), loading = false)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), filters.value)
 
     fun onIntent(intent: TransactionsIntent) {

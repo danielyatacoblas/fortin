@@ -30,6 +30,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import io.github.danielyatacoblas.fortin.core.designsystem.privacy.LocalAmountsHidden
 import io.github.danielyatacoblas.fortin.core.model.Money
@@ -44,6 +46,7 @@ fun BalanceCard(
     footer: String,
     onToggleHidden: () -> Unit,
     modifier: Modifier = Modifier,
+    loading: Boolean = false,
 ) {
     val hidden = LocalAmountsHidden.current
     MeshGradientCard(modifier.fillMaxWidth()) {
@@ -67,6 +70,10 @@ fun BalanceCard(
                 }
             }
             Spacer(Modifier.height(10.dp))
+            if (loading) {
+                BalanceSkeleton()
+                return@Column
+            }
             AnimatedContent(
                 targetState = hidden,
                 transitionSpec = {
@@ -123,4 +130,16 @@ private fun GlassChip(text: String) {
             RoundedCornerShape(50),
         ).padding(horizontal = 12.dp, vertical = 6.dp),
     )
+}
+
+@Composable
+private fun BalanceSkeleton() {
+    val glass = Color.White.copy(alpha = 0.35f)
+    Column(
+        Modifier.clearAndSetSemantics { contentDescription = LOADING_DESCRIPTION },
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        SkeletonBlock(height = 44.dp, width = 190.dp, color = glass)
+        SkeletonBlock(height = 26.dp, width = 120.dp, color = glass)
+    }
 }
