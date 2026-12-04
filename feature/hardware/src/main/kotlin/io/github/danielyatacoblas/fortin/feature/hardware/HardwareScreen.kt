@@ -195,6 +195,7 @@ fun AuditType.label(): String = when (this) {
     AuditType.WIPE -> "Borrado total"
     AuditType.ROTATE_RECOVERY_CODE -> "Nuevo código de recuperación"
     AuditType.CHANGE_LOCK_TIMEOUT -> "Cambio de bloqueo automático"
+    AuditType.EXPORT_CSV -> "Exportación a CSV"
 }
 
 fun AuthMethod.label(): String = when (this) {

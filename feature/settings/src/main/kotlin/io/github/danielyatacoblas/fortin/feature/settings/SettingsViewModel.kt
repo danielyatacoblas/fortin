@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.time.ZoneId
 import javax.inject.Inject
 
 /** Where the encrypted file bytes go / come from. Implemented with the Storage Access Framework. */
@@ -54,6 +55,7 @@ sealed interface SettingsIntent {
     data class SetDynamicColor(val enabled: Boolean) : SettingsIntent
     data class Export(val uri: String, val passphrase: CharArray) : SettingsIntent
     data class Import(val uri: String, val passphrase: CharArray) : SettingsIntent
+    data class ExportCsv(val uri: String) : SettingsIntent
     data object RotateRecoveryCode : SettingsIntent
     data object DismissRecoveryCode : SettingsIntent
     data object Wipe : SettingsIntent
@@ -74,6 +76,7 @@ class SettingsViewModel @Inject constructor(
 ) : ViewModel() {
     private val local = MutableStateFlow(SettingsUiState())
     internal var cryptoDispatcher: CoroutineDispatcher = Dispatchers.Default
+    internal var zone: ZoneId = ZoneId.systemDefault()
 
     val state: StateFlow<SettingsUiState> = combine(
         settingsRepository.settings,
@@ -107,6 +110,11 @@ class SettingsViewModel @Inject constructor(
             }
 
             is SettingsIntent.Export -> export(intent)
+
+            is SettingsIntent.ExportCsv -> sensitive(AuditType.EXPORT_CSV, "Exportar a CSV") {
+                documents.write(intent.uri, backup.exportCsv(zone))
+                "CSV guardado. Ojo: este archivo no va cifrado"
+            }
 
             is SettingsIntent.Import -> import(intent)
 
