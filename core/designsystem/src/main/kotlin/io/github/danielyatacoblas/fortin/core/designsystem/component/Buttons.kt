@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -109,7 +112,7 @@ fun QuickAction(
 fun FilterPillRow(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val colors = FortinTheme.colors
     Row(
-        modifier.fillMaxWidth().background(colors.card, RoundedCornerShape(50)).padding(4.dp),
+        modifier.fillMaxWidth().background(colors.card, RoundedCornerShape(50)).padding(4.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         options.forEachIndexed { index, label ->
@@ -118,7 +121,8 @@ fun FilterPillRow(options: List<String>, selected: Int, onSelect: (Int) -> Unit,
                 Modifier
                     .weight(1f)
                     .background(if (active) colors.primaryButton else Color.Transparent, RoundedCornerShape(50))
-                    .clickable(role = Role.Tab) { onSelect(index) }
+                    .selectable(selected = active, role = Role.Tab) { onSelect(index) }
+                    .heightIn(min = MIN_TOUCH)
                     .padding(vertical = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -132,3 +136,6 @@ fun FilterPillRow(options: List<String>, selected: Int, onSelect: (Int) -> Unit,
         }
     }
 }
+
+/** Material minimum touch target. */
+private val MIN_TOUCH = 48.dp
