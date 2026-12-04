@@ -17,6 +17,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "fortin"
 
+include(":app")
 include(":core:model")
 include(":core:data")
 include(":core:security")
