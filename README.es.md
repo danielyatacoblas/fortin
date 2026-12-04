@@ -18,6 +18,8 @@
 
 **Diseño:** sistema propio en `core:designsystem` (tokens, Plus Jakarta Sans vía fuentes descargables de Play services, tema claro/oscuro, tarjeta con degradado tipo malla, filas redondeadas con baldosas pastel, botón principal negro, animaciones de Compose).
 
-**Calidad:** 118 pruebas JVM y 13 instrumentadas en emulador Android 17 (10 pasan; 3 omitidas por diseño: Keystore sin PIN en el emulador compartido y Gemini Nano), detekt + Lint sin hallazgos, CI de GitHub Actions en cada PR, ramas `feature/* → develop → staging → main` y releases etiquetadas. APK release con R8 firmado con la llave del autor. Descarga directa: [fortin.apk](https://github.com/danielyatacoblas/fortin/releases/latest/download/fortin.apk).
+**Calidad:** 118 pruebas JVM y 13 instrumentadas en emulador Android 17 (10 pasan; 3 omitidas por diseño: Keystore sin PIN en el emulador compartido y Gemini Nano), detekt + Lint sin hallazgos, CI de GitHub Actions en cada PR, ramas `feature/* → develop → staging → main` (con `hotfix/*`) y releases etiquetadas. APK release con R8 firmado con la llave del autor. Descarga directa: [fortin.apk](https://github.com/danielyatacoblas/fortin/releases/latest/download/fortin.apk).
 
 Detalle técnico, arquitectura, modelo de amenazas, cómo instalar y roadmap: [README.md](README.md).
+
+Autor: **danielyatacoblas** — [github.com/danielyatacoblas](https://github.com/danielyatacoblas). Licencia MIT.

@@ -146,7 +146,12 @@ class TransactionsViewModelsTest {
             ),
         )
         budgets.set(SystemCategories.FOOD, month, Money(4000))
-        val vm = HomeViewModel(transactions, budgets, io.github.danielyatacoblas.fortin.core.testing.VaultFixture().vault, time)
+        val vm = HomeViewModel(
+            transactions,
+            budgets,
+            io.github.danielyatacoblas.fortin.core.testing.VaultFixture().vault,
+            time,
+        )
         vm.state.test {
             advanceUntilIdle()
             val state = expectMostRecentItem()
