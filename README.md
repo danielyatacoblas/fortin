@@ -44,7 +44,10 @@ Budgeting apps usually want an account, a bank connection or at least a cloud sy
 - **Vault**: biometric/PIN unlock, auto-lock (instant, 30 s, 1 min, 5 min), recovery code, encrypted backup/restore, wipe — every sensitive action signed with a hardware key.
 - **Home-screen widget** (Glance): month total only while the vault is open, quick add.
 - **Demo mode**: try the whole app with three months of realistic sample data, kept only in memory, before creating a vault. The Security screen then attests a throwaway key so you still see what your phone's chip can do.
-- **Design system** (`core:designsystem`): brand tokens, Plus Jakarta Sans via downloadable fonts (fetched by Google Play services — the app stays offline), light and dark themes, Compose animations (`AnimatedContent`, `animate*AsState`, infinite transitions).
+- **Design system** (`core:designsystem`): brand tokens, Plus Jakarta Sans via downloadable fonts (fetched by Google Play services — the app stays offline), Compose animations (`AnimatedContent`, `animate*AsState`, infinite transitions).
+- **Light, dark or system theme** (Settings › Apariencia), optional Material You colors on Android 12+, animated switch, WCAG AA contrast checked by a unit test.
+
+![Light and dark themes side by side](docs/themes.png)
 
 ## Install the APK
 
