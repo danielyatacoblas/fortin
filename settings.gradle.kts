@@ -19,3 +19,4 @@ rootProject.name = "fortin"
 
 include(":core:model")
 include(":core:data")
+include(":core:designsystem")
