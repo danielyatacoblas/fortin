@@ -21,6 +21,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
 import java.security.SecureRandom
+import java.time.ZoneId
 
 private class MemoryDocuments : DocumentIo {
     val files = mutableMapOf<String, ByteArray>()
@@ -35,6 +36,8 @@ private class FakeBackup : BackupRepository {
     var current = """{"data":1}""".toByteArray()
     var imported: ByteArray? = null
     override suspend fun exportSnapshot(): ByteArray = current.copyOf()
+    override suspend fun exportCsv(zone: ZoneId): ByteArray = "fecha,comercio\r\n".toByteArray()
+
     override suspend fun importSnapshot(bytes: ByteArray): Int {
         imported = bytes.copyOf()
         return 3
@@ -139,5 +142,17 @@ class SettingsViewModelTest {
         val saved = settings.settings.first()
         assertThat(saved.themeMode).isEqualTo(ThemeMode.DARK)
         assertThat(saved.dynamicColor).isTrue()
+    }
+
+    @Test
+    fun `csv export needs authorization and is audited`() = runTest(main.dispatcher) {
+        f.vault.create(TEST_PROMPT)
+        vm.state.test {
+            vm.onIntent(SettingsIntent.ExportCsv("content://movimientos.csv"))
+            advanceUntilIdle()
+            assertThat(expectMostRecentItem().message).contains("CSV guardado")
+        }
+        assertThat(String(docs.files.getValue("content://movimientos.csv"))).startsWith("fecha,comercio")
+        assertThat(f.audit.events.value.map { it.type }).contains(AuditType.EXPORT_CSV)
     }
 }
