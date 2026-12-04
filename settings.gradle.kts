@@ -16,3 +16,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "fortin"
+
+include(":core:model")
