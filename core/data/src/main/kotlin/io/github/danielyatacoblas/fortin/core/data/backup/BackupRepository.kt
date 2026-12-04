@@ -5,12 +5,15 @@ import io.github.danielyatacoblas.fortin.core.data.db.BudgetEntity
 import io.github.danielyatacoblas.fortin.core.data.db.MerchantRuleEntity
 import io.github.danielyatacoblas.fortin.core.data.db.TransactionEntity
 import io.github.danielyatacoblas.fortin.core.data.db.VaultDatabaseHolder
+import io.github.danielyatacoblas.fortin.core.data.db.toModel
 import io.github.danielyatacoblas.fortin.core.model.SystemCategories
 import io.github.danielyatacoblas.fortin.core.model.TimeSource
 import io.github.danielyatacoblas.fortin.core.model.Transaction
+import io.github.danielyatacoblas.fortin.core.model.TransactionCsv
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import java.time.YearMonth
+import java.time.ZoneId
 
 class InvalidBackupException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
@@ -20,6 +23,9 @@ interface BackupRepository {
 
     /** Replaces the vault content with the snapshot. Validates everything before touching data. */
     suspend fun importSnapshot(bytes: ByteArray): Int
+
+    /** Every movement as UTF-8 CSV (with BOM, so Excel reads accents) for spreadsheets. Not encrypted. */
+    suspend fun exportCsv(zone: ZoneId): ByteArray
 }
 
 class RoomBackupRepository(
@@ -48,6 +54,11 @@ class RoomBackupRepository(
             budgets = db.budgetDao().getAll().map { BudgetDto(it.categoryId, it.month, it.limitMinor, it.currency) },
         )
         return json.encodeToString(BackupSnapshot.serializer(), snapshot).toByteArray(Charsets.UTF_8)
+    }
+
+    override suspend fun exportCsv(zone: ZoneId): ByteArray {
+        val transactions = holder.require().transactionDao().getAll().map { it.toModel() }
+        return UTF8_BOM + TransactionCsv.write(transactions, zone).toByteArray(Charsets.UTF_8)
     }
 
     override suspend fun importSnapshot(bytes: ByteArray): Int {
@@ -133,3 +144,5 @@ class RoomBackupRepository(
         }
     }
 }
+
+private val UTF8_BOM = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte())

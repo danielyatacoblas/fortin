@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.danielyatacoblas.fortin.core.designsystem.theme.FortinRadius
@@ -46,7 +47,10 @@ fun TransactionTile(
         modifier
             .fillMaxWidth()
             .background(colors.card, RoundedCornerShape(FortinRadius.card))
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(
+                if (onClick != null) Modifier.clickable(onClickLabel = "Ver detalle", onClick = onClick) else Modifier,
+            )
+            .semantics(mergeDescendants = true) {}
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

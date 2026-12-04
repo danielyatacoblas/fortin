@@ -57,6 +57,8 @@ import io.github.danielyatacoblas.fortin.core.security.crypto.PassphraseBox
 
 private enum class PendingFile { EXPORT, IMPORT }
 
+private const val CSV_MIME = "text/csv"
+
 @Composable
 fun SettingsRoute(onOpenDiagnostics: () -> Unit, onWiped: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -67,6 +69,11 @@ fun SettingsRoute(onOpenDiagnostics: () -> Unit, onWiped: () -> Unit, viewModel:
         viewModel.markExternalUi(false)
         uri?.let { pendingUri = PendingFile.EXPORT to it.toString() }
     }
+    val csvLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(CSV_MIME)) { uri ->
+        viewModel.markExternalUi(false)
+        uri?.let { viewModel.onIntent(SettingsIntent.ExportCsv(it.toString())) }
+    }
+    var confirmCsv by remember { mutableStateOf(false) }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         viewModel.markExternalUi(false)
         uri?.let { pendingUri = PendingFile.IMPORT to it.toString() }
@@ -84,7 +91,18 @@ fun SettingsRoute(onOpenDiagnostics: () -> Unit, onWiped: () -> Unit, viewModel:
             importLauncher.launch(arrayOf("*/*"))
         },
         onOpenDiagnostics = onOpenDiagnostics,
+        onExportCsv = { confirmCsv = true },
     )
+    if (confirmCsv) {
+        CsvWarningDialog(
+            onConfirm = {
+                confirmCsv = false
+                viewModel.markExternalUi(true)
+                csvLauncher.launch("fortin-movimientos.csv")
+            },
+            onDismiss = { confirmCsv = false },
+        )
+    }
     pendingUri?.let { (kind, uri) ->
         PassphraseDialog(
             title = if (kind == PendingFile.EXPORT) "Frase para cifrar el respaldo" else "Frase del respaldo",
@@ -115,6 +133,7 @@ fun SettingsScreen(
     onExport: () -> Unit,
     onImport: () -> Unit,
     onOpenDiagnostics: () -> Unit,
+    onExportCsv: () -> Unit = {},
 ) {
     var confirmWipe by remember { mutableStateOf(false) }
     val colors = FortinTheme.colors
@@ -178,6 +197,7 @@ fun SettingsScreen(
                 state.busy,
             )
             ActionRow("Importar respaldo", "Reemplaza los datos actuales", onImport, state.busy)
+            ActionRow("Exportar a CSV", "Para tu hoja de cálculo · este archivo no va cifrado", onExportCsv, state.busy)
             ActionRow(
                 "Nuevo código de recuperación",
                 "El código anterior deja de servir",
@@ -357,6 +377,23 @@ private fun WipeDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
             }
         },
         confirmButton = { TextButton(onClick = onConfirm, enabled = text.trim() == "BORRAR") { Text("Borrar") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
+    )
+}
+
+@Composable
+private fun CsvWarningDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Exportar a CSV") },
+        text = {
+            Text(
+                "El CSV se abre en cualquier hoja de cálculo, por eso NO va cifrado. " +
+                    "Guárdalo en un lugar seguro y bórralo cuando termines. " +
+                    "Para un respaldo protegido usa «Exportar respaldo cifrado».",
+            )
+        },
+        confirmButton = { TextButton(onClick = onConfirm) { Text("Entiendo, exportar") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } },
     )
 }
