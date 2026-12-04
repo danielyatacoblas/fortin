@@ -1,0 +1,40 @@
+# Built upon detekt's default config; only deviations are listed here.
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    active: false
+style:
+  ReturnCount:
+    max: 4
+    excludeGuardClauses: true
+  MagicNumber:
+    excludes: ['**/test/**', '**/androidTest/**', '**/core/testing/**']
+    ignoreAnnotated: ['Composable', 'Preview']
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+  StringShouldBeRawString:
+    excludes: ['**/test/**', '**/androidTest/**']
+  ThrowsCount:
+    # Validators list one explicit reason per failure on purpose.
+    max: 6
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']
+complexity:
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+    ignoreDefaultParameters: true
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignorePrivate: true
+    # Hilt modules and entity mappers are flat lists of one-liners.
+    allowedFunctionsPerFile: 16
+    allowedFunctionsPerObject: 16
+ktlint:
+  ClassSignature:
+    active: false
+  FunctionSignature:
+    active: false
+  Filename:
+    active: false
