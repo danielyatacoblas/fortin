@@ -14,6 +14,7 @@ import io.github.danielyatacoblas.fortin.core.model.Budget
 import io.github.danielyatacoblas.fortin.core.model.MerchantRule
 import io.github.danielyatacoblas.fortin.core.model.Money
 import io.github.danielyatacoblas.fortin.core.model.MonthlySummary
+import io.github.danielyatacoblas.fortin.core.model.ThemeMode
 import io.github.danielyatacoblas.fortin.core.model.Transaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -117,4 +118,8 @@ class InMemorySettingsRepository(initial: AppSettings = AppSettings()) : Setting
     override suspend fun setLockTimeout(seconds: Int) = state.update { it.copy(lockTimeoutSeconds = seconds) }
 
     override suspend fun setShakeToHide(enabled: Boolean) = state.update { it.copy(shakeToHide = enabled) }
+
+    override suspend fun setThemeMode(mode: ThemeMode) = state.update { it.copy(themeMode = mode) }
+
+    override suspend fun setDynamicColor(enabled: Boolean) = state.update { it.copy(dynamicColor = enabled) }
 }

@@ -13,14 +13,14 @@ object FortinPalette {
     val InkSoft = Color(0xFF5B5F73)
     val Hairline = Color(0xFFE6E8F0)
 
-    val Violet = Color(0xFF7C5CFF)
+    val Violet = Color(0xFF7050F5) // 5.05:1 with white text (AA)
     val Blue = Color(0xFF4C8DFF)
     val Pink = Color(0xFFFF6FB1)
     val Peach = Color(0xFFFFB36B)
     val Mint = Color(0xFF3DD6A3)
 
-    val Success = Color(0xFF1B9E5A)
-    val Warning = Color(0xFFB86A00)
+    val Success = Color(0xFF16804A) // 4.57:1 on canvas (AA)
+    val Warning = Color(0xFF9A5800) // 5.12:1 on canvas (AA)
     val Danger = Color(0xFFD93A4A)
 
     val NightCanvas = Color(0xFF0E0F16)
