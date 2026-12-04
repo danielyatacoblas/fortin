@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+### Added
+- Loading skeletons on Home (balance card and latest movements) and Movements, instead of showing `S/ 0.00` while the vault opens.
+- Error state on Home when the encrypted database can't be read.
+- Export movements to CSV for spreadsheets (UTF-8 with BOM, RFC 4180), authorized with the hardware key, recorded in the audit log and guarded against CSV/formula injection. The dialog warns that the CSV is not encrypted.
+- Accessibility: filter pills are a selectable group (TalkBack announces the selected one), movement rows are a single TalkBack stop with an action label, 48 dp minimum touch targets on pills.
+- Compose UI tests for skeletons, merged rows and selected filters; unit tests for CSV escaping and formula neutralization.
+- README: QR to the latest APK, demo GIF, business model proposal, branching strategy with the real history, road to Google Play with official sources. `docs/social-preview.png` for the repository card.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
@@ -52,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   workflow.
 - Architecture decision records 0001 to 0007.
 
-[Unreleased]: https://github.com/danielyatacoblas/fortin/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/danielyatacoblas/fortin/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/danielyatacoblas/fortin/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/danielyatacoblas/fortin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/danielyatacoblas/fortin/releases/tag/v0.1.0
