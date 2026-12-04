@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Fortín: gasto del mes</string>
+    <string name="widget_description">Gasto del mes (oculto si la bóveda está bloqueada) y alta rápida.</string>
+</resources>
