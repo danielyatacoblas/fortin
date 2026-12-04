@@ -1,0 +1,1402 @@
+[
+ {
+  "merchant": "Bembos Larco",
+  "note": "",
+  "amount": 22.99,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "KFC Jockey Plaza",
+  "note": "",
+  "amount": 141.7,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Starbucks Miraflores",
+  "note": "",
+  "amount": 41.26,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Pollería El Rancho",
+  "note": "",
+  "amount": 61.41,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Chifa Wa Lok",
+  "note": "",
+  "amount": 286.15,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cevichería Punto Azul",
+  "note": "pago",
+  "amount": 408.87,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "La Lucha Sanguchería",
+  "note": "",
+  "amount": 338.2,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Rappi*Restaurante",
+  "note": "",
+  "amount": 81.19,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "PedidosYa",
+  "note": "",
+  "amount": 254.28,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Norkys Surco",
+  "note": "",
+  "amount": 289.64,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Pizzería Il Postino",
+  "note": "",
+  "amount": 179.26,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Dunkin San Isidro",
+  "note": "pago",
+  "amount": 19.87,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Wong San Isidro",
+  "note": "pago",
+  "amount": 3.83,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Plaza Vea Brasil",
+  "note": "pago",
+  "amount": 77.45,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Tottus Primavera",
+  "note": "",
+  "amount": 357.83,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Vivanda Benavides",
+  "note": "",
+  "amount": 126.21,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Makro Surquillo",
+  "note": "",
+  "amount": 411.99,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Mass Lince",
+  "note": "pago",
+  "amount": 34.06,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Tambo+ Av. Arequipa",
+  "note": "pago",
+  "amount": 85.32,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Oxxo Miraflores",
+  "note": "",
+  "amount": 341.15,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Mercado N1 Surquillo",
+  "note": "",
+  "amount": 402.0,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Minimarket Don Lucho",
+  "note": "",
+  "amount": 331.31,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Uber *Trip",
+  "note": "pago",
+  "amount": 275.86,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cabify",
+  "note": "",
+  "amount": 36.83,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "DiDi Rides",
+  "note": "",
+  "amount": 220.83,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "InDriver",
+  "note": "",
+  "amount": 39.81,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Metropolitano Recarga",
+  "note": "",
+  "amount": 101.34,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Primax Javier Prado",
+  "note": "pago",
+  "amount": 223.49,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Repsol Av. Brasil",
+  "note": "",
+  "amount": 102.9,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Estacionamiento Los Portales",
+  "note": "pago",
+  "amount": 279.44,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Peaje Panamericana Sur",
+  "note": "",
+  "amount": 434.16,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Taxi Satelital",
+  "note": "",
+  "amount": 447.67,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Recibo de luz Luz del Sur",
+  "note": "",
+  "amount": 37.04,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Enel Distribución",
+  "note": "",
+  "amount": 249.61,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Sedapal",
+  "note": "",
+  "amount": 307.33,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cálidda",
+  "note": "",
+  "amount": 136.68,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Movistar Hogar",
+  "note": "",
+  "amount": 95.19,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Claro Postpago",
+  "note": "",
+  "amount": 86.47,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Entel Perú",
+  "note": "",
+  "amount": 146.91,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Bitel",
+  "note": "",
+  "amount": 150.93,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Alquiler depto",
+  "note": "pago",
+  "amount": 312.5,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Mantenimiento Condominio",
+  "note": "pago",
+  "amount": 223.04,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Inkafarma",
+  "note": "",
+  "amount": 343.58,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Mifarma",
+  "note": "",
+  "amount": 112.35,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Boticas Perú",
+  "note": "",
+  "amount": 36.46,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Clínica Ricardo Palma",
+  "note": "pago",
+  "amount": 446.31,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Sanna Clínica San Borja",
+  "note": "",
+  "amount": 374.68,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Laboratorio Roe",
+  "note": "",
+  "amount": 45.85,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Dentista Dra. Pérez",
+  "note": "",
+  "amount": 349.27,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Óptica GMO",
+  "note": "",
+  "amount": 62.58,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Auna Oncosalud",
+  "note": "",
+  "amount": 228.33,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Farmacia Universal",
+  "note": "pago",
+  "amount": 191.87,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cineplanet Alcázar",
+  "note": "",
+  "amount": 242.3,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cinemark Jockey",
+  "note": "",
+  "amount": 352.62,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Netflix.com",
+  "note": "",
+  "amount": 374.41,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Spotify",
+  "note": "",
+  "amount": 147.57,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Disney Plus",
+  "note": "pago",
+  "amount": 265.85,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Steam Games",
+  "note": "",
+  "amount": 370.76,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "PlayStation Network",
+  "note": "",
+  "amount": 272.19,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Teleticket",
+  "note": "",
+  "amount": 72.79,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Joinnus Concierto",
+  "note": "",
+  "amount": 56.65,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Bar Ayahuasca",
+  "note": "pago",
+  "amount": 233.75,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Saga Falabella",
+  "note": "",
+  "amount": 274.87,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Ripley Miraflores",
+  "note": "",
+  "amount": 232.78,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Oechsle",
+  "note": "pago",
+  "amount": 141.0,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Zara Jockey",
+  "note": "",
+  "amount": 277.99,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "MercadoLibre",
+  "note": "",
+  "amount": 135.13,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Amazon Mktp",
+  "note": "",
+  "amount": 222.24,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Promart Homecenter",
+  "note": "",
+  "amount": 378.61,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Sodimac",
+  "note": "",
+  "amount": 217.14,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Coolbox",
+  "note": "",
+  "amount": 323.13,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Hiraoka",
+  "note": "",
+  "amount": 208.62,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "UPC Pensión",
+  "note": "pago",
+  "amount": 33.14,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "PUCP Matrícula",
+  "note": "",
+  "amount": 429.38,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Universidad de Lima",
+  "note": "",
+  "amount": 441.78,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Instituto Cultural Peruano",
+  "note": "",
+  "amount": 440.04,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Udemy",
+  "note": "",
+  "amount": 390.99,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Coursera",
+  "note": "pago",
+  "amount": 26.09,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Platzi",
+  "note": "pago",
+  "amount": 252.08,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Librería Crisol",
+  "note": "",
+  "amount": 270.23,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Colegio San Agustín",
+  "note": "",
+  "amount": 147.18,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Academia Pamer",
+  "note": "pago",
+  "amount": 343.77,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Comercial Rosita",
+  "note": "almuerzo menú",
+  "amount": 296.5,
+  "expected": "food",
+  "tier": "note"
+ },
+ {
+  "merchant": "Inversiones Q&R",
+  "note": "cena con amigos",
+  "amount": 287.8,
+  "expected": "food",
+  "tier": "note"
+ },
+ {
+  "merchant": "Kiosko Juanita",
+  "note": "desayuno",
+  "amount": 276.49,
+  "expected": "food",
+  "tier": "note"
+ },
+ {
+  "merchant": "Don Pepe",
+  "note": "anticuchos",
+  "amount": 290.92,
+  "expected": "food",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a Carlos",
+  "note": "pizza compartida",
+  "amount": 305.77,
+  "expected": "food",
+  "tier": "note"
+ },
+ {
+  "merchant": "La Esquina",
+  "note": "café y postre",
+  "amount": 386.92,
+  "expected": "food",
+  "tier": "note"
+ },
+ {
+  "merchant": "Comercial Hnos. Vega",
+  "note": "abarrotes de la semana",
+  "amount": 180.42,
+  "expected": "groceries",
+  "tier": "note"
+ },
+ {
+  "merchant": "Puesto 45",
+  "note": "verduras y frutas",
+  "amount": 283.86,
+  "expected": "groceries",
+  "tier": "note"
+ },
+ {
+  "merchant": "Distribuidora Sur",
+  "note": "supermercado",
+  "amount": 93.41,
+  "expected": "groceries",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a Rosa",
+  "note": "bodega",
+  "amount": 58.72,
+  "expected": "groceries",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a Jorge",
+  "note": "taxi al aeropuerto",
+  "amount": 110.19,
+  "expected": "transport",
+  "tier": "note"
+ },
+ {
+  "merchant": "Recarga Lima Pass",
+  "note": "pasaje bus",
+  "amount": 72.2,
+  "expected": "transport",
+  "tier": "note"
+ },
+ {
+  "merchant": "Servicentro Norte",
+  "note": "gasolina",
+  "amount": 310.34,
+  "expected": "transport",
+  "tier": "note"
+ },
+ {
+  "merchant": "Plin a Luis",
+  "note": "colectivo",
+  "amount": 335.62,
+  "expected": "transport",
+  "tier": "note"
+ },
+ {
+  "merchant": "BBVA Pago Servicios",
+  "note": "recibo de agua",
+  "amount": 307.0,
+  "expected": "utilities",
+  "tier": "note"
+ },
+ {
+  "merchant": "Interbank Pagos",
+  "note": "internet fibra",
+  "amount": 41.73,
+  "expected": "utilities",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a propietaria",
+  "note": "alquiler diciembre",
+  "amount": 241.77,
+  "expected": "utilities",
+  "tier": "note"
+ },
+ {
+  "merchant": "Agente BCP",
+  "note": "recibo de gas",
+  "amount": 262.09,
+  "expected": "utilities",
+  "tier": "note"
+ },
+ {
+  "merchant": "Centro Médico Vida",
+  "note": "consulta médica",
+  "amount": 385.32,
+  "expected": "health",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a Dra. Ruiz",
+  "note": "consulta dentista",
+  "amount": 352.43,
+  "expected": "health",
+  "tier": "note"
+ },
+ {
+  "merchant": "Policlínico Santa Fe",
+  "note": "laboratorio análisis",
+  "amount": 109.21,
+  "expected": "health",
+  "tier": "note"
+ },
+ {
+  "merchant": "Comercial Salud Total",
+  "note": "farmacia",
+  "amount": 76.7,
+  "expected": "health",
+  "tier": "note"
+ },
+ {
+  "merchant": "Lima Eventos SAC",
+  "note": "concierto",
+  "amount": 360.68,
+  "expected": "entertainment",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a Diego",
+  "note": "entradas de cine",
+  "amount": 302.86,
+  "expected": "entertainment",
+  "tier": "note"
+ },
+ {
+  "merchant": "Club Social",
+  "note": "karaoke",
+  "amount": 173.92,
+  "expected": "entertainment",
+  "tier": "note"
+ },
+ {
+  "merchant": "Ticketera Online",
+  "note": "teatro",
+  "amount": 245.61,
+  "expected": "entertainment",
+  "tier": "note"
+ },
+ {
+  "merchant": "Galería Gamarra 12",
+  "note": "ropa",
+  "amount": 43.22,
+  "expected": "shopping",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a Ana",
+  "note": "regalo cumpleaños",
+  "amount": 220.69,
+  "expected": "shopping",
+  "tier": "note"
+ },
+ {
+  "merchant": "Importaciones Lee",
+  "note": "zapatillas",
+  "amount": 76.13,
+  "expected": "shopping",
+  "tier": "note"
+ },
+ {
+  "merchant": "Stand 205",
+  "note": "tienda de accesorios",
+  "amount": 111.77,
+  "expected": "shopping",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a profesora",
+  "note": "clases de inglés curso",
+  "amount": 77.57,
+  "expected": "education",
+  "tier": "note"
+ },
+ {
+  "merchant": "Editorial Norma",
+  "note": "libros colegio",
+  "amount": 185.25,
+  "expected": "education",
+  "tier": "note"
+ },
+ {
+  "merchant": "Centro de Idiomas",
+  "note": "matrícula ciclo",
+  "amount": 316.94,
+  "expected": "education",
+  "tier": "note"
+ },
+ {
+  "merchant": "Taller Arte Vivo",
+  "note": "taller de pintura",
+  "amount": 213.71,
+  "expected": "education",
+  "tier": "note"
+ },
+ {
+  "merchant": "Yape a Carlos",
+  "note": "",
+  "amount": 224.42,
+  "expected": "food",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Plin a María",
+  "note": "",
+  "amount": 274.46,
+  "expected": "groceries",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Transferencia BCP",
+  "note": "",
+  "amount": 179.38,
+  "expected": "utilities",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Pago POS 4521",
+  "note": "",
+  "amount": 229.12,
+  "expected": "shopping",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Comercial JR EIRL",
+  "note": "",
+  "amount": 243.75,
+  "expected": "groceries",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Inversiones Tito SAC",
+  "note": "",
+  "amount": 349.67,
+  "expected": "food",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Yape a Pedro",
+  "note": "devolución",
+  "amount": 159.77,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Retiro cajero",
+  "note": "",
+  "amount": 422.39,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Donación parroquia",
+  "note": "",
+  "amount": 258.0,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Regalo boda",
+  "note": "sobre",
+  "amount": 354.84,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Corte de cabello",
+  "note": "",
+  "amount": 267.25,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Lavandería Express",
+  "note": "",
+  "amount": 82.01,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Veterinaria Mascotas",
+  "note": "vacuna perro",
+  "amount": 180.39,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Notaría Paino",
+  "note": "legalización",
+  "amount": 25.96,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Cuota club",
+  "note": "",
+  "amount": 257.3,
+  "expected": "entertainment",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Gimnasio Smart Fit",
+  "note": "mensualidad",
+  "amount": 86.8,
+  "expected": "health",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Mototaxi",
+  "note": "",
+  "amount": 428.42,
+  "expected": "transport",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Mercadito Surco",
+  "note": "",
+  "amount": 7.97,
+  "expected": "groceries",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Sanguchería Lalo",
+  "note": "",
+  "amount": 218.65,
+  "expected": "food",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Juguetería Kids",
+  "note": "",
+  "amount": 224.64,
+  "expected": "shopping",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Servicio técnico laptop",
+  "note": "",
+  "amount": 362.55,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Seguro vehicular",
+  "note": "",
+  "amount": 253.89,
+  "expected": "transport",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Cumpleaños Lucía",
+  "note": "torta",
+  "amount": 53.22,
+  "expected": "food",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Delivery Glovo",
+  "note": "",
+  "amount": 338.53,
+  "expected": "food",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Spa Relax",
+  "note": "masaje",
+  "amount": 144.98,
+  "expected": "health",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Clases de natación",
+  "note": "",
+  "amount": 410.97,
+  "expected": "education",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Pago tarjeta",
+  "note": "",
+  "amount": 368.5,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Feria del libro",
+  "note": "",
+  "amount": 393.16,
+  "expected": "education",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Agua San Luis bidón",
+  "note": "",
+  "amount": 68.93,
+  "expected": "groceries",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Propina",
+  "note": "",
+  "amount": 182.49,
+  "expected": "other",
+  "tier": "hard"
+ },
+ {
+  "merchant": "Universidad Chorrillos",
+  "note": "",
+  "amount": 171.09,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Movistar Barranco",
+  "note": "",
+  "amount": 443.44,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Udemy Callao",
+  "note": "",
+  "amount": 286.73,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Movistar Ate",
+  "note": "",
+  "amount": 366.17,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Vivanda La Molina",
+  "note": "",
+  "amount": 112.42,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Saga Chorrillos",
+  "note": "",
+  "amount": 5.29,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Wong Callao",
+  "note": "",
+  "amount": 152.24,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Boticas Ate",
+  "note": "",
+  "amount": 353.6,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Auna Surco",
+  "note": "",
+  "amount": 408.7,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Claro Callao",
+  "note": "",
+  "amount": 30.53,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Norkys Barranco",
+  "note": "",
+  "amount": 81.54,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Saga Ate",
+  "note": "",
+  "amount": 94.28,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "InDriver Surco",
+  "note": "",
+  "amount": 128.74,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Udemy Callao",
+  "note": "",
+  "amount": 425.16,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Universidad Barranco",
+  "note": "",
+  "amount": 401.81,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Inkafarma Chorrillos",
+  "note": "",
+  "amount": 426.34,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Disney Callao",
+  "note": "",
+  "amount": 377.57,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "PUCP SJL",
+  "note": "",
+  "amount": 340.68,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Clínica Chorrillos",
+  "note": "",
+  "amount": 408.33,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Wong La Molina",
+  "note": "",
+  "amount": 324.52,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Recibo Chorrillos",
+  "note": "",
+  "amount": 66.66,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Universidad Los Olivos",
+  "note": "",
+  "amount": 421.51,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Taxi Surco",
+  "note": "",
+  "amount": 369.87,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Universidad Callao",
+  "note": "",
+  "amount": 17.81,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Metropolitano SJL",
+  "note": "",
+  "amount": 205.21,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Primax SJL",
+  "note": "",
+  "amount": 197.57,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "PedidosYa Callao",
+  "note": "",
+  "amount": 376.88,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Wong Ate",
+  "note": "",
+  "amount": 9.63,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Recibo SJL",
+  "note": "",
+  "amount": 105.61,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Peaje La Molina",
+  "note": "",
+  "amount": 11.55,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Primax Callao",
+  "note": "",
+  "amount": 280.07,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Tambo+ Barranco",
+  "note": "",
+  "amount": 353.39,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Coursera Chorrillos",
+  "note": "",
+  "amount": 356.05,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Inkafarma Los Olivos",
+  "note": "",
+  "amount": 178.74,
+  "expected": "health",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cinemark Barranco",
+  "note": "",
+  "amount": 310.53,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Oxxo Barranco",
+  "note": "",
+  "amount": 112.38,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Steam La Molina",
+  "note": "",
+  "amount": 326.75,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "KFC SJL",
+  "note": "",
+  "amount": 340.62,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Sedapal Los Olivos",
+  "note": "",
+  "amount": 8.68,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "InDriver Callao",
+  "note": "",
+  "amount": 90.65,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Enel Chorrillos",
+  "note": "",
+  "amount": 224.86,
+  "expected": "utilities",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cevichería Chorrillos",
+  "note": "",
+  "amount": 437.54,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Hiraoka Surco",
+  "note": "",
+  "amount": 206.82,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Udemy Callao",
+  "note": "",
+  "amount": 112.34,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cevichería Callao",
+  "note": "",
+  "amount": 103.25,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Instituto Los Olivos",
+  "note": "",
+  "amount": 419.11,
+  "expected": "education",
+  "tier": "known"
+ },
+ {
+  "merchant": "Vivanda Surco",
+  "note": "",
+  "amount": 29.73,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cevichería La Molina",
+  "note": "",
+  "amount": 201.09,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "Cinemark Callao",
+  "note": "",
+  "amount": 62.77,
+  "expected": "entertainment",
+  "tier": "known"
+ },
+ {
+  "merchant": "Starbucks Surco",
+  "note": "",
+  "amount": 306.12,
+  "expected": "food",
+  "tier": "known"
+ },
+ {
+  "merchant": "DiDi Chorrillos",
+  "note": "",
+  "amount": 131.23,
+  "expected": "transport",
+  "tier": "known"
+ },
+ {
+  "merchant": "Minimarket SJL",
+  "note": "",
+  "amount": 397.8,
+  "expected": "groceries",
+  "tier": "known"
+ },
+ {
+  "merchant": "Ripley Callao",
+  "note": "",
+  "amount": 273.16,
+  "expected": "shopping",
+  "tier": "known"
+ },
+ {
+  "merchant": "Disney SJL",
+  "note": "",
+  "amount": 318.06,
+  "expected": "entertainment",
+  "tier": "known"
+ }
+]
