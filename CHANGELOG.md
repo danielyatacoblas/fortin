@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-04
+
+### Changed
+- Application id, namespace and Kotlin packages are now `io.github.danielyatacoblas.fortin` in every module; Baseline Profile paths updated. Uninstall builds of 0.3.0 or earlier before installing this one.
+- License and author: `danielyatacoblas`.
+- README follows the portfolio standard: demo GIF and full captioned video, module table, repository tree, quick start, AI engines, costs, known limitations.
+
+### Added
+- `SECURITY.md` and `tools/record_demo.sh` to regenerate the demo video.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added
@@ -62,7 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   workflow.
 - Architecture decision records 0001 to 0007.
 
-[Unreleased]: https://github.com/danielyatacoblas/fortin/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/danielyatacoblas/fortin/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/danielyatacoblas/fortin/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/danielyatacoblas/fortin/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/danielyatacoblas/fortin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/danielyatacoblas/fortin/releases/tag/v0.1.0
