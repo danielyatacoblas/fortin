@@ -1,5 +1,6 @@
 package io.github.danielyatacoblas.fortin.feature.settings
 
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -51,6 +52,7 @@ import io.github.danielyatacoblas.fortin.core.designsystem.component.MeshGradien
 import io.github.danielyatacoblas.fortin.core.designsystem.component.ScreenTitle
 import io.github.danielyatacoblas.fortin.core.designsystem.component.SectionHeader
 import io.github.danielyatacoblas.fortin.core.designsystem.theme.FortinTheme
+import io.github.danielyatacoblas.fortin.core.model.ThemeMode
 import io.github.danielyatacoblas.fortin.core.security.crypto.PassphraseBox
 
 private enum class PendingFile { EXPORT, IMPORT }
@@ -135,6 +137,7 @@ fun SettingsScreen(
                 }
             }
         }
+        AppearanceCard(state, onIntent)
         SectionHeader("Bloqueo")
         FortinCard {
             Text("Bloquear tras salir de la app", style = MaterialTheme.typography.titleSmall)
@@ -237,6 +240,41 @@ fun SettingsScreen(
             onDismiss = { confirmWipe = false },
         )
     }
+}
+
+@Composable
+private fun AppearanceCard(state: SettingsUiState, onIntent: (SettingsIntent) -> Unit) {
+    SectionHeader("Apariencia")
+    FortinCard {
+        Text("Tema", style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(10.dp))
+        val modes = ThemeMode.entries
+        FilterPillRow(
+            options = modes.map { it.label() },
+            selected = modes.indexOf(state.settings.themeMode),
+            onSelect = { onIntent(SettingsIntent.SetThemeMode(modes[it])) },
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Colores de tu fondo", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Material You: la app toma los colores de tu fondo de pantalla",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = FortinTheme.colors.inkSoft,
+                    )
+                }
+                Switch(state.settings.dynamicColor, { onIntent(SettingsIntent.SetDynamicColor(it)) })
+            }
+        }
+    }
+}
+
+private fun ThemeMode.label() = when (this) {
+    ThemeMode.SYSTEM -> "Sistema"
+    ThemeMode.LIGHT -> "Claro"
+    ThemeMode.DARK -> "Oscuro"
 }
 
 @Composable

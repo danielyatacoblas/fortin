@@ -8,6 +8,7 @@ import io.github.danielyatacoblas.fortin.core.data.backup.InvalidBackupException
 import io.github.danielyatacoblas.fortin.core.data.repository.AppSettings
 import io.github.danielyatacoblas.fortin.core.data.repository.SettingsRepository
 import io.github.danielyatacoblas.fortin.core.model.AuditType
+import io.github.danielyatacoblas.fortin.core.model.ThemeMode
 import io.github.danielyatacoblas.fortin.core.security.auth.AuthPrompt
 import io.github.danielyatacoblas.fortin.core.security.auth.ForegroundActivityHolder
 import io.github.danielyatacoblas.fortin.core.security.crypto.CorruptBackupFileException
@@ -49,6 +50,8 @@ data class SettingsUiState(
 sealed interface SettingsIntent {
     data class SetLockTimeout(val seconds: Int) : SettingsIntent
     data class SetShake(val enabled: Boolean) : SettingsIntent
+    data class SetThemeMode(val mode: ThemeMode) : SettingsIntent
+    data class SetDynamicColor(val enabled: Boolean) : SettingsIntent
     data class Export(val uri: String, val passphrase: CharArray) : SettingsIntent
     data class Import(val uri: String, val passphrase: CharArray) : SettingsIntent
     data object RotateRecoveryCode : SettingsIntent
@@ -95,6 +98,13 @@ class SettingsViewModel @Inject constructor(
             }
 
             is SettingsIntent.SetShake -> viewModelScope.launch { settingsRepository.setShakeToHide(intent.enabled) }
+
+            // Appearance is not sensitive: no biometric prompt, applied instantly.
+            is SettingsIntent.SetThemeMode -> viewModelScope.launch { settingsRepository.setThemeMode(intent.mode) }
+
+            is SettingsIntent.SetDynamicColor -> viewModelScope.launch {
+                settingsRepository.setDynamicColor(intent.enabled)
+            }
 
             is SettingsIntent.Export -> export(intent)
 

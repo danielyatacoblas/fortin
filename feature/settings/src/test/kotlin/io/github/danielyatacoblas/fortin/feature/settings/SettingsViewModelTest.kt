@@ -4,6 +4,7 @@ import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import io.github.danielyatacoblas.fortin.core.data.backup.BackupRepository
 import io.github.danielyatacoblas.fortin.core.model.AuditType
+import io.github.danielyatacoblas.fortin.core.model.ThemeMode
 import io.github.danielyatacoblas.fortin.core.security.auth.AuthResult
 import io.github.danielyatacoblas.fortin.core.security.auth.ForegroundActivityHolder
 import io.github.danielyatacoblas.fortin.core.security.crypto.PassphraseBox
@@ -127,5 +128,16 @@ class SettingsViewModelTest {
         }
         assertThat(f.vault.state.value).isEqualTo(VaultState.NOT_CREATED)
         assertThat(f.storage.destroyed).isTrue()
+    }
+
+    @Test
+    fun `theme choice is saved without a biometric prompt`() = runTest(main.dispatcher) {
+        f.authenticator.next = AuthResult.Cancelled
+        vm.onIntent(SettingsIntent.SetThemeMode(ThemeMode.DARK))
+        vm.onIntent(SettingsIntent.SetDynamicColor(true))
+        advanceUntilIdle()
+        val saved = settings.settings.first()
+        assertThat(saved.themeMode).isEqualTo(ThemeMode.DARK)
+        assertThat(saved.dynamicColor).isTrue()
     }
 }
