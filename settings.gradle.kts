@@ -16,3 +16,18 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "fortin"
+
+include(":app")
+include(":core:model")
+include(":core:data")
+include(":core:security")
+include(":core:ai")
+include(":core:designsystem")
+include(":feature:onboarding")
+include(":feature:transactions")
+include(":feature:insights")
+include(":feature:hardware")
+include(":feature:settings")
+include(":widget")
+include(":core:testing")
+include(":benchmark")
