@@ -4,16 +4,20 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.danielyatacoblas.fortin.core.designsystem.privacy.LocalAmountsHidden
 import io.github.danielyatacoblas.fortin.core.designsystem.theme.FortinTheme
+import io.github.danielyatacoblas.fortin.core.model.ThemeMode
 import io.github.danielyatacoblas.fortin.core.security.auth.ForegroundActivityHolder
 import io.github.danielyatacoblas.fortin.navigation.FortinRoot
 import io.github.danielyatacoblas.fortin.session.ShakeSensor
@@ -41,7 +45,21 @@ class MainActivity : FragmentActivity() {
         handleIntent(intent)
         setContent {
             val state by appViewModel.state.collectAsStateWithLifecycle()
-            FortinTheme {
+            val dark = when (state.settings.themeMode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            DisposableEffect(dark) {
+                val bars = if (dark) {
+                    SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+                onDispose {}
+            }
+            FortinTheme(darkTheme = dark, dynamicColor = state.settings.dynamicColor) {
                 CompositionLocalProvider(LocalAmountsHidden provides state.amountsHidden) {
                     FortinRoot(state, appViewModel)
                 }

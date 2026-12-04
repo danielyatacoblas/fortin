@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
+### Added
+- Appearance settings: **System**, **Light** or **Dark** theme, saved in DataStore and applied instantly.
+- Optional **Material You** colors from the wallpaper on Android 12+ (the mesh card and tiles follow them too).
+- Animated theme transition: every color cross-fades instead of flashing.
+- System bars follow the app theme, not only the phone setting.
+- `ContrastTest`: WCAG AA checks for every text/background token pair in both themes.
+- `docs/themes.png`: light and dark screens side by side.
+
+### Changed
+- AA contrast tokens: violet `#7050F5`, success `#16804A`, warning `#9A5800`; a dark veil over the mesh keeps white text readable.
+
+### Fixed
+- Dark theme: titles outside a card ("Hola", "Ajustes", "Presupuestos") rendered black on the dark canvas.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added
@@ -36,5 +52,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   workflow.
 - Architecture decision records 0001 to 0007.
 
-[Unreleased]: https://github.com/danielyatacoblas/fortin/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/danielyatacoblas/fortin/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/danielyatacoblas/fortin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/danielyatacoblas/fortin/releases/tag/v0.1.0

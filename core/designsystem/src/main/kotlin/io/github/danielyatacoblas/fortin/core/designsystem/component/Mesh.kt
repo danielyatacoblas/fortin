@@ -58,10 +58,16 @@ fun MeshGradientCard(
             blob(colors.meshPink, 0.78f - 0.1f * drift, 1.05f, 0.8f)
             blob(Color(0xFFFFB36B).copy(alpha = 0.55f), 0.05f, 1.0f - 0.08f * drift, 0.45f)
             blob(Color.White.copy(alpha = 0.18f), 0.3f, -0.1f, 0.5f)
+            // Ink veil: keeps white text at AA (>= 3:1 large, >= 4.5:1 on most of the card) on every blob.
+            drawRect(MESH_SCRIM)
         }
         content()
     }
 }
+
+/** Alpha of the dark veil drawn over the mesh blobs; checked by `ContrastTest`. */
+const val MESH_SCRIM_ALPHA = 0.25f
+private val MESH_SCRIM = Color.Black.copy(alpha = MESH_SCRIM_ALPHA)
 
 private fun DrawScope.blob(color: Color, x: Float, y: Float, radiusFraction: Float) {
     val center = Offset(size.width * x, size.height * y)
