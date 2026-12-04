@@ -15,6 +15,7 @@ import io.github.danielyatacoblas.fortin.core.security.vault.VaultState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -37,6 +38,7 @@ data class HomeUiState(
     val keyLevel: KeySecurityLevel? = null,
     val demo: Boolean = false,
     val loading: Boolean = true,
+    val error: Boolean = false,
 )
 
 @HiltViewModel
@@ -77,7 +79,8 @@ class HomeViewModel @Inject constructor(
             demo = vaultState == VaultState.DEMO,
             loading = false,
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), HomeUiState(month))
+    }.catch { emit(HomeUiState(month, loading = false, error = true)) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), HomeUiState(month))
 
     init {
         viewModelScope.launch { keyLevel.value = vault.keyLevel() }

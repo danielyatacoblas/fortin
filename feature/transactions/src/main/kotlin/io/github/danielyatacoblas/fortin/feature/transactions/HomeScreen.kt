@@ -36,11 +36,13 @@ import io.github.danielyatacoblas.fortin.core.designsystem.Formatters
 import io.github.danielyatacoblas.fortin.core.designsystem.component.BalanceCard
 import io.github.danielyatacoblas.fortin.core.designsystem.component.CategoryTile
 import io.github.danielyatacoblas.fortin.core.designsystem.component.EmptyState
+import io.github.danielyatacoblas.fortin.core.designsystem.component.ErrorState
 import io.github.danielyatacoblas.fortin.core.designsystem.component.FortinCard
 import io.github.danielyatacoblas.fortin.core.designsystem.component.MoneyText
 import io.github.danielyatacoblas.fortin.core.designsystem.component.QuickAction
 import io.github.danielyatacoblas.fortin.core.designsystem.component.ScreenTitle
 import io.github.danielyatacoblas.fortin.core.designsystem.component.SectionHeader
+import io.github.danielyatacoblas.fortin.core.designsystem.component.TransactionSkeleton
 import io.github.danielyatacoblas.fortin.core.designsystem.component.shortLabel
 import io.github.danielyatacoblas.fortin.core.designsystem.theme.FortinTheme
 import io.github.danielyatacoblas.fortin.core.model.SystemCategories
@@ -85,6 +87,7 @@ fun HomeScreen(state: HomeUiState, actions: HomeActions) {
                     "Cifrado con llave en ${state.keyLevel?.shortLabel() ?: "hardware"}"
                 },
                 onToggleHidden = actions.onToggleHidden,
+                loading = state.loading,
             )
         }
         item {
@@ -109,7 +112,18 @@ fun HomeScreen(state: HomeUiState, actions: HomeActions) {
         item {
             SectionHeader("Últimos movimientos") { TextButton(onClick = actions.onSeeAll) { Text("Ver todo") } }
         }
-        if (state.recent.isEmpty() && !state.loading) {
+        if (state.error) {
+            item {
+                ErrorState(
+                    "No pudimos leer tus movimientos",
+                    "Bloquea y vuelve a abrir la bóveda. Tus datos siguen cifrados en el teléfono.",
+                )
+            }
+        }
+        if (state.loading) {
+            items(SKELETON_ROWS) { TransactionSkeleton() }
+        }
+        if (state.recent.isEmpty() && !state.loading && !state.error) {
             item { EmptyState("Aún no hay gastos", "Toca «Gasto» para registrar el primero.") }
         }
         items(state.recent, key = { it.id }) { tx -> TransactionRow(tx, onClick = { actions.onOpen(tx.id) }) }
@@ -147,3 +161,5 @@ private fun BudgetRow(progress: BudgetProgress) {
         }
     }
 }
+
+private const val SKELETON_ROWS = 3
